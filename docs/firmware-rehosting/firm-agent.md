@@ -26,3 +26,27 @@ result:
 
 ## introduction 
 
+In order to detect vulnerbilities: 
+- dynamic analysis 
+- static analysis 
+
+Dynamic analysis, particularly fuzzing: FirmAFL, SNIPUZZ, FirmFuzz, Greenhouse. 
+
+Its cons: limited code coverage. 
+
+Static analysis: SaTC, EMtaint, HermesScan, OctopusTaint. 
+
+Its cons: high FP. 
+
+Hybrid analysis, hybrid fuzzing: SAVIOR, Driller, QSYM, HyLLfuzz. 
+
+The work is hybrid analysis too. 
+
+> fuzzing is highly effective at covering a wide range of input source points within firmware. Static analysis can bypss input constraints. 
+
+related work (agentic): LATTE, IRIS. 
+
+The paper proposes: utilize fuzzing to identify code points that accept input, and then initiate LLM-based taint analysis to detect potential vulnerabilities. 
+
+challenges: 
+1. limited code coverage. without knowledge of individual devices, fuzzing cannot reach web service logic easily. 
