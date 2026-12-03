@@ -50,3 +50,22 @@ The paper proposes: utilize fuzzing to identify code points that accept input, a
 
 challenges: 
 1. limited code coverage. without knowledge of individual devices, fuzzing cannot reach web service logic easily. 
+2. source identification accuracy and effiency. 
+3. Taint analysis' precision and verification overhead. 
+
+Rather than generating inputs during fuzzing, the work leverages information from fuzzing. It eliminates the overhead of massive LLM invocations. 
+
+Prerequisite of the work: single service rehosting framework. 
+
+The work uses pre-fuzzing to find service handler. 
+
+A lightweight memory-based detection mechanism using QEMU was implemented. 
+
+Agents: 1. taint propagation. 2. PoC generation. 
+
+Number of vuls, and accuracy is important in conparison. And, the validity of PoCs.  
+
+ablation study of this work, evaluate individual component. 
+
+## motivation 
+
