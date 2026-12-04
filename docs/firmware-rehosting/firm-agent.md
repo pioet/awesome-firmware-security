@@ -2,6 +2,8 @@
 
 [local-filepath](file:///Users/ouyangli/Hierarchy/research/submissions/satcom-terminal-security/firm-paper/FirmAgent.pdf)
 
+github: [FirmAgent](https://github.com/vul337/FirmAgent.git)
+
 - DNSS 2026 
 - zhao chao (contact author )
 - This paper focus on detecting vulnerbilities in IoT firmwares, not rehosting them. 
@@ -69,3 +71,32 @@ ablation study of this work, evaluate individual component.
 
 ## motivation 
 
+SOTA tools, evaluated on 3 dimensions: source identification, taint propagation, PoC. 
+
+This work combines fuzzing with LLM analysis to construct complete PoCs. 
+
+## limitation of existing works
+
+SA method limitation: inability to accurately identify **source paths**. high FP. 
+
+Table II shows: 
+- actual source function, candidate source function. 
+- candidate and actual vulnerbility call chains. 
+
+SA method limitation: false negatives due to **indirect calls**. 
+
+Indirect Call: program call function by the pointer. 
+SA tool cannot parse the target of function pointer, so it can not build the call eage. 
+
+- source point: the entry 
+- indirect call: the propogation 
+
+DA method limitation: difficult to bypass checks (hardware states)
+
+## insights 
+
+fuzzing is not good at sink points, but is good at source points. 
+
+method:
+- leverage fuzzing to identify starting points(external inputs and indirect call). 
+- use SA to analyse from the starting points. 
