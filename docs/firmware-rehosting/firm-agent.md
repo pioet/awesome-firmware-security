@@ -100,3 +100,35 @@ fuzzing is not good at sink points, but is good at source points.
 method:
 - leverage fuzzing to identify starting points(external inputs and indirect call). 
 - use SA to analyse from the starting points. 
+
+## challenges 
+
+1. limited coverage 
+
+numerous source points in various handler functions. 
+
+2. Accurate and efficient identification of source points 
+
+Tracking numerous imposes significant overhead. 
+
+So, precise and computationall efficient is needed. 
+
+3. Accuracy of static taint propagation analysis 
+
+pointer aliasing issues, regocnizing sanitization mechanisms, manual intervention. 
+
+## Methodology 
+
+1. fuzzing-driven information collection 
+
+lightweight static preprocessing with runtime instrumentation. 
+
+source points and call graphs for taint propagation analysis. 
+
+extraction of key elements: 
+(1) URIs registered by the web service 
+(2) input keywords 
+(3) sink function address ranges 
+
+2. Taint-to-PoC Agent. 
+
